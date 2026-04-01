@@ -23,6 +23,7 @@ func Info(dataset []string, dp DataParser) {
 		s, err := dp.ActionInfo()
 		if err != nil {
 			log.Printf("ошибка при выводе Actioninfo: %v\n", err)
+			continue
 		}
 		fmt.Println(s)
 	}

@@ -25,19 +25,19 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	step, err := strconv.Atoi(datastringSlise[0])
 	if err != nil {
-		return errors.New("неверное значение шагов")
+		return fmt.Errorf("conversion error: %w", err)
 	}
 	if step <= 0 {
-		return errors.New("неверное значение шагов")
+		return fmt.Errorf("conversion error: %w", err)
 	}
 	ds.Steps = step
 
 	time, err := time.ParseDuration(datastringSlise[1])
 	if err != nil {
-		return errors.New("ншибка времени")
+		return fmt.Errorf("ошибка времени: %w", err)
 	}
 	if time <= 0 {
-		return errors.New("неправильное время")
+		return fmt.Errorf("ошибка времени: %w", err)
 	}
 	ds.Duration = time
 
@@ -53,7 +53,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	// Калории при ходьбе
 	walkColories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if err != nil {
-		return "", errors.New("ошибка рассчёта калорий для ходьбы в ActionInfo")
+		return "", fmt.Errorf("ошибка рассчёта калорий для ходьбы в ActionInfo: %w", err)
 	}
 	if walkColories <= 0 {
 		return "", errors.New("калорий меньше или ноль в ActionInfo")
